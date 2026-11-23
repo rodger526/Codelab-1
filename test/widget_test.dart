@@ -7,10 +7,10 @@ import 'package:taskflow/features/tasks/data/local_task_repository.dart';
 import 'package:taskflow/features/tasks/presentation/tasks_view_model.dart';
 
 void main() {
-  testWidgets('TaskFlow muestra cinco tareas', (tester) async {
+  testWidgets('TaskFlow muestra cinco tareas locales', (tester) async {
     await tester.pumpWidget(
       ChangeNotifierProvider<TasksViewModel>(
-        create: (_) => TasksViewModel(LocalTaskRepository()),
+        create: (_) => TasksViewModel(LocalTaskRepository())..loadTasks(),
         child: const TaskFlowApp(),
       ),
     );
