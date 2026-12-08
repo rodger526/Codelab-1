@@ -18,7 +18,7 @@ void main() {
     SharedPreferencesAsyncPlatform.instance = null;
   });
 
-  testWidgets('TaskFlow muestra cinco tareas locales', (tester) async {
+  testWidgets('TaskFlow muestra las cinco tareas locales', (tester) async {
     await tester.pumpWidget(
       ChangeNotifierProvider<TasksViewModel>(
         create: (_) => TasksViewModel(LocalTaskRepository())..loadTasks(),
@@ -29,6 +29,23 @@ void main() {
     await tester.pumpAndSettle();
 
     expect(find.text('Mis tareas'), findsOneWidget);
-    expect(find.byType(Card), findsNWidgets(5));
+
+    final taskTitles = [
+      'Completar proyecto de Flutter',
+      'Estudiar programación Dart',
+      'Preparar exposición académica',
+      'Organizar entregas semanales',
+      'Verificar funcionamiento de TaskFlow',
+    ];
+
+    for (final title in taskTitles) {
+      await tester.scrollUntilVisible(
+        find.text(title),
+        300,
+        scrollable: find.byType(Scrollable).last,
+      );
+
+      expect(find.text(title), findsOneWidget);
+    }
   });
 }

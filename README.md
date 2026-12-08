@@ -176,3 +176,22 @@ mediante `SharedPreferencesAsync`.
 
 Esta funcionalidad no implementa autenticación ni almacena
 contraseñas o tokens de sesión.
+
+
+## Búsqueda y filtros de tareas
+
+TaskFlow permite buscar tareas por título y filtrar las tareas pendientes.
+
+Actualmente incluye:
+
+- Búsqueda por título sin distinguir mayúsculas y minúsculas.
+- Filtro para mostrar únicamente tareas pendientes.
+- Combinación de búsqueda y filtro de estado.
+- Botón para limpiar los filtros y recuperar la lista completa.
+- Mensaje cuando no existen resultados para los criterios seleccionados.
+- Etiquetas accesibles para identificar el estado de las tareas.
+- Tooltips en los botones de icono.
+
+Los filtros se calculan a partir de la lista original almacenada
+en el ViewModel. No eliminan tareas del repositorio ni realizan
+consultas adicionales a la API al escribir en el buscador.

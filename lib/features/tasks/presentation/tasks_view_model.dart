@@ -17,9 +17,46 @@ class TasksViewModel extends ChangeNotifier {
   String? errorMessage;
   String? saveErrorMessage;
 
+  // ESTADO DE BÚSQUEDA Y FILTROS
+  String query = '';
+  bool onlyPending = false;
+
+  // LISTA ORIGINAL
   List<Task> get tasks => List.unmodifiable(_tasks);
 
+  // LISTA FILTRADA, SIN MODIFICAR LA ORIGINAL
+  List<Task> get visibleTasks {
+    final normalizedQuery = query.trim().toLowerCase();
+
+    return _tasks.where((task) {
+      final matchesText = task.title.toLowerCase().contains(normalizedQuery);
+
+      final matchesState = !onlyPending || !task.isCompleted;
+
+      return matchesText && matchesState;
+    }).toList();
+  }
+
   bool get isEmpty => !isLoading && errorMessage == null && _tasks.isEmpty;
+
+  // ACTUALIZAR BÚSQUEDA
+  void setQuery(String value) {
+    query = value;
+    notifyListeners();
+  }
+
+  // ACTIVAR O DESACTIVAR FILTRO DE PENDIENTES
+  void setOnlyPending(bool value) {
+    onlyPending = value;
+    notifyListeners();
+  }
+
+  // LIMPIAR TODOS LOS FILTROS
+  void clearFilters() {
+    query = '';
+    onlyPending = false;
+    notifyListeners();
+  }
 
   // CARGAR TAREAS
   Future<void> loadTasks() async {
@@ -44,7 +81,7 @@ class TasksViewModel extends ChangeNotifier {
     }
   }
 
-  // BUSCAR TAREA
+  // BUSCAR TAREA POR ID
   Task? findTask(int? id) {
     if (id == null) return null;
 
