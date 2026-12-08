@@ -15,14 +15,21 @@ class Task {
   final bool isCompleted;
   final int userId;
 
-  Task copyWith({bool? isCompleted}) {
+  Task copyWith({
+    int? id,
+    String? title,
+    String? description,
+    String? priority,
+    bool? isCompleted,
+    int? userId,
+  }) {
     return Task(
-      id: id,
-      title: title,
-      description: description,
-      priority: priority,
+      id: id ?? this.id,
+      title: title ?? this.title,
+      description: description ?? this.description,
+      priority: priority ?? this.priority,
       isCompleted: isCompleted ?? this.isCompleted,
-      userId: userId,
+      userId: userId ?? this.userId,
     );
   }
 
@@ -35,5 +42,15 @@ class Task {
       isCompleted: (json['isCompleted'] ?? json['completed']) as bool,
       userId: json['userId'] as int,
     );
+  }
+
+  Map<String, dynamic> toJson() {
+    return {
+      'userId': userId,
+      'title': title,
+      'description': description,
+      'priority': priority,
+      'completed': isCompleted,
+    };
   }
 }

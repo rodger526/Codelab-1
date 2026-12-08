@@ -157,3 +157,22 @@ El servicio HTTP, el modelo de datos y el repositorio mantienen sus responsabili
 Los cambios realizados al marcar una tarea como completada o pendiente se almacenan únicamente en memoria. Una nueva consulta al servidor puede recuperar el estado remoto original.
 
 La persistencia remota será implementada en sesiones posteriores.
+
+
+## Preferencias de usuario
+
+TaskFlow utiliza el paquete `shared_preferences` para almacenar
+preferencias pequeñas de manera local.
+
+Actualmente permite:
+
+- Guardar el nombre mostrado del usuario.
+- Recuperar el nombre al iniciar nuevamente la aplicación.
+- Modificar el nombre desde la pantalla Configuración.
+- Mostrar un saludo personalizado en la pantalla principal.
+
+La preferencia se almacena utilizando la clave `user_name`
+mediante `SharedPreferencesAsync`.
+
+Esta funcionalidad no implementa autenticación ni almacena
+contraseñas o tokens de sesión.

@@ -1,0 +1,17 @@
+import 'package:shared_preferences/shared_preferences.dart';
+
+class UserPreferences {
+  UserPreferences(this._preferences);
+
+  final SharedPreferencesAsync _preferences;
+
+  static const String _nameKey = 'user_name';
+
+  Future<String> readName() async {
+    return await _preferences.getString(_nameKey) ?? 'Rodger';
+  }
+
+  Future<void> saveName(String name) async {
+    await _preferences.setString(_nameKey, name.trim());
+  }
+}

@@ -56,12 +56,37 @@ class LocalTaskRepository implements TaskRepository {
   ];
 
   @override
-  Future<List<Task>> getTasks() async => List.unmodifiable(_tasks);
+  Future<List<Task>> getTasks() async {
+    return List.unmodifiable(_tasks);
+  }
 
   @override
-  void save(Task task) {
+  Future<Task> createTask(Task task) async {
+    final nextId =
+        _tasks.fold<int>(
+          0,
+          (maxId, item) => item.id > maxId ? item.id : maxId,
+        ) +
+        1;
+
+    final created = task.copyWith(id: nextId);
+
+    _tasks.add(created);
+
+    return created;
+  }
+
+  @override
+  Future<void> save(Task task) async {
     final index = _tasks.indexWhere((item) => item.id == task.id);
+
     if (index == -1) return;
+
     _tasks[index] = task;
+  }
+
+  @override
+  Future<void> deleteTask(int id) async {
+    _tasks.removeWhere((task) => task.id == id);
   }
 }

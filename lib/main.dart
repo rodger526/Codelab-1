@@ -8,6 +8,8 @@ import 'features/tasks/data/task_repository.dart';
 import 'features/tasks/presentation/tasks_view_model.dart';
 
 void main() {
+  WidgetsFlutterBinding.ensureInitialized();
+
   final TaskRepository repository = RemoteTaskRepository(TaskApiService());
 
   runApp(
